@@ -1,0 +1,1639 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音乐学习网站</title>
+   <style>
+    *{
+    margin:0;
+    padding:0;
+    left:10px;
+    box-sizing:border-box;
+}
+
+html,body{
+    background:url(../images/perfect.png );
+    background-attachment: fixed;
+    background-position: absolute;
+    background-size: cover;
+    font-family: 'Times New Roman', Times, serif;
+
+    height: 100%;
+    width:100%;
+    font-family: gilroy;
+    color:rgb(128, 136, 142);
+
+}
+#navbar{
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    border-bottom:1px solid rgba(175, 179, 186, 0.4);
+   font-family: 'Times New Roman', Times, serif;
+    
+}
+
+.nav-items{
+    display:flex;
+    flex-wrap:nowrap;
+    text-decoration: none;
+    
+    
+    }
+.nav-item{
+   margin: 0 15px; 
+   cursor:pointer;
+   color:#666;
+   padding:5px 0;
+   white-space: nowrap;  
+}
+.nav-item:hover{
+    color:#0066cc;
+}
+.nav-item.active{
+    color:#0066cc;
+    border-bottom: 2px solid #0066cc;;
+
+}
+a{
+    text-decoration: none;
+    color:inherit;
+    cursor:pointer;
+}
+.music-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 20px 0;
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 18px;
+}
+
+.music-table th, .music-table td {
+    border: 1px solid #000;
+    padding: 10px 8px;
+    text-align: center;
+}
+
+.music-table th {
+   
+    font-weight: bold;
+}
+.img-small{
+    width:300px;
+    height:auto;
+    max-width:100%;
+}
+.img-medium{
+    width:400px;
+    height:auto;
+    max-width:100%;
+}
+.img-large{
+    width:500px;
+    height:auto;
+    max-width:100%;
+}
+.image-container{
+    text-align:center;
+    margin:25px 0;
+}
+.image-caption{
+    font-size:14px;
+    color:#666;
+    margin-top:8px;
+    font-style:italic;
+}
+.image-container img{
+    border-radius:8px;
+    box-shadow:0 4px 12px rgba(0);
+    margin:0 auto;
+}
+.content-text img:not(.image-container img){
+    display:block;
+    margin:25px auto;
+    max-width:100%;
+}
+.page{
+    display:none;
+    padding:96px 120px 96px 79px;
+    max-width:1000px;
+    width:100%;
+    margin:0 auto;
+    box-sizing:border-box;
+    min-height:calc(100vh-96px-96px);
+}
+.page.active{
+    display: block;
+}
+.page-title{
+    font-size:24px;
+    margin-bottom:20px;
+    color:#555;
+}
+.content-text{
+    line-height: 1.6;
+    color: #555;
+    font-family: 'Times New Roman', Times, serif;
+    text-align: left;
+    font-size:18px ;
+    margin:0;
+    padding:0;
+    width:100%;
+    height:100%
+   
+}
+#navbar h1 {
+    font-family: 'Times New Roman', Times, serif;
+    font-size: 25px;
+    font-weight: 1000;
+    text-shadow: 3px 3px 8px rgba(12, 15, 12, 0.7);
+    position:relative;
+    animation: starTwinkle 2s ease-in-out infinite;
+    display:inline-block;
+    padding:0 10px;
+    
+}
+#navbar h1::before{
+    content:'★';
+    position:absolute;
+    margin-top: 0%;
+    left:-10px;
+    font-size:25px;
+    color:gold;
+    animation:starMove 3s ease-in-out infinite;
+}
+#navbar h1::after{
+    content:'♪';
+    color:rgb(36, 169, 26);
+    position:absolute;
+    bottom:-20px;
+    right:1px;
+    font-size:35px;
+    animation:starMove 3s ease-in-out infinite reverse;
+        }
+        @keyframes starTwinkle{
+    0%,100%{
+        text-shadow:3px 3px 8px rgb(22, 122, 32);}
+    50%{
+        text-shadow:
+        0 0 10px rgba(142, 225, 145, 0.8),
+        0 0 20px rgba(119, 12, 233, 0.6),
+        0 0 30px rgba(128, 169, 240, 0.4);
+    }
+}
+ @keyframes starMove{
+    0%,100%{
+        transform:translateY(0)rotate(0deg);
+        opacity:0.7;}
+    50%{
+        transform:translateY(-15px)rotate(360deg);
+        opacity:1;
+    }
+    } 
+
+.footer {
+    background: linear-gradient(135deg, #f0f7f0 0%, #e8f4e8 100%);
+    color: #4a6b4a;
+    padding: 50px 20px 25px;
+    border-top: 2px solid #a8d5a8;
+    margin-top: 60px;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-container {
+    max-width: 1200px;
+    height:100px;
+    margin: 0 auto;
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 50px;
+    margin-bottom: 35px;
+}
+
+.footer-column {
+    flex: 1;
+    min-width: 250px;
+}
+
+.footer-column h4 {
+    color: #3a7d3a;
+    font-size: 1.4rem;
+    margin-bottom: 22px;
+    font-weight: 600;
+    border-left: 4px solid #6bac6b;
+    padding-left: 12px;
+    font-family: 'Times New Roman', Times, serif;
+    letter-spacing: 1px;
+}
+
+.footer-column a {
+    display: block;
+    color: #5a7d5a;
+    text-decoration: none;
+    margin-bottom: 14px;
+    font-size: 1.1rem;
+    padding: 6px 0;
+    font-family: 'Times New Roman', Times, serif;
+    transition: color 0.2s ease;
+}
+
+.footer-column a:hover {
+    color: #2e8b57;
+    text-decoration: underline;
+}
+
+.contact-info div {
+    margin-bottom: 14px;
+    font-size: 1.05rem;
+    line-height: 1.5;
+    color: #5a7d5a;
+    font-family: 'Times New Roman', Times, serif;
+}
+
+.footer-bottom {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding-top: 25px;
+    text-align: center;
+}
+
+.footer-links {
+    margin-bottom: 18px;
+}
+
+.footer-links a {
+    color: #5a7d5a;
+    text-decoration: none;
+    font-size: 0.95rem;
+    margin: 0 12px;
+    font-family: 'Times New Roman', Times, serif;
+    transition: color 0.2s ease;
+}
+
+.footer-links a:hover {
+    color: #3a7d3a;
+    text-decoration: underline;
+}
+
+.separator {
+    color: #a8d5a8;
+    margin: 0 8px;
+    font-weight: 300;
+}
+
+.copyright {
+    color: #6a8c6a;
+    font-size: 0.95rem;
+    font-family: 'Times New Roman', Times, serif;
+    letter-spacing: 0.5px;
+}
+
+
+/* 模态框基础样式 */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f7f0 100%);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    border: 2px solid #a8d5a8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    font-family: 'Times New Roman', Times, serif;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    color: #5a7d5a;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #3a7d3a;
+}
+
+.modal-content h3 {
+    color: #3a7d3a;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #c8e6c9;
+    padding-bottom: 10px;
+}
+
+
+.sponsor-options {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.sponsor-option {
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+}
+
+.sponsor-option h4 {
+    color: #5a7d5a;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.qr-code {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #c8e6c9;
+    margin-bottom: 10px;
+}
+
+.qr-code img {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 0 auto;
+}
+
+.sponsor-message {
+    text-align: center;
+    color: #5a7d5a;
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #c8e6c9;
+}
+
+
+.email-feedback {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.email-link {
+    margin: 25px 0;
+}
+
+.email-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #3a7d3a, #2e8b57);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #2e8b57;
+}
+
+.email-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+    background: linear-gradient(135deg, #2e8b57, #3a7d3a);
+}
+
+.feedback-tips {
+    text-align: left;
+    background: #f8fff8;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3a7d3a;
+    margin-top: 20px;
+}
+
+.feedback-tips ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.feedback-tips li {
+    color: #5a7d5a;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+
+.modal-text-content {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.disclaimer-section, .terms-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8f4e8;
+}
+
+.disclaimer-section:last-child, .terms-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.disclaimer-section h4, .terms-section h4 {
+    color: #3a7d3a;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.disclaimer-section p, .terms-section p {
+    color: #5a7d5a;
+    line-height: 1.6;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 40px 15px 20px;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 35px;
+    }
+    
+    .footer-column {
+        min-width: 100%;
+        text-align: center;
+    }
+    
+    .footer-column h4 {
+        border-left: none;
+        border-bottom: 3px solid #6bac6b;
+        padding-left: 0;
+        padding-bottom: 2px;
+        display: inline-block;
+    }
+    
+    .footer-links a {
+        display: block;
+        margin: 8px 0;
+    }
+    
+    .separator {
+        display: none;
+    }
+    
+    .modal-content {
+        margin: 10% auto;
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .sponsor-options {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .qr-code img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .email-button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 30px 12px 18px;
+    }
+    
+    .footer-column h4 {
+        font-size: 1.2rem;
+    }
+    
+    .footer-column a,
+    .contact-info div {
+        font-size: 1rem;
+    }
+    
+    .copyright {
+        font-size: 0.9rem;
+    }
+}
+
+@media (max-width: 768px) {
+    .footer {
+        padding: 40px 15px 20px;
+    }
+    
+    .footer-container {
+        flex-direction: column;
+        gap: 35px;
+    }
+    
+    .footer-column {
+        min-width: 100%;
+        text-align: center;
+    }
+    
+    .footer-column h4 {
+        border-left: none;
+        border-bottom: 3px solid #6bac6b;
+        padding-left: 0;
+        padding-bottom: 2px;
+        display: inline-block;
+    }
+    
+    .footer-links a {
+        display: block;
+        margin: 8px 0;
+    }
+    
+    .separator {
+        display: none;
+    }
+}
+
+
+@media (max-width: 480px) {
+    .footer {
+        padding: 30px 12px 18px;
+    }
+    
+    .footer-column h4 {
+        font-size: 1.2rem;
+    }
+    
+    .footer-column a,
+    .contact-info div {
+        font-size: 1rem;
+    }
+    
+    .copyright {
+        font-size: 0.9rem;
+    }
+}
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.7);
+}
+
+.modal-content {
+    background: linear-gradient(135deg, #f8fff8 0%, #f0f7f0 100%);
+    margin: 5% auto;
+    padding: 30px;
+    border-radius: 15px;
+    width: 90%;
+    max-width: 500px;
+    border: 2px solid #a8d5a8;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.3);
+    position: relative;
+    font-family: 'Times New Roman', Times, serif;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+
+.close {
+    color: #5a7d5a;
+    float: right;
+    font-size: 28px;
+    font-weight: bold;
+    cursor: pointer;
+    line-height: 1;
+    transition: color 0.3s ease;
+}
+
+.close:hover {
+    color: #3a7d3a;
+}
+
+.modal-content h3 {
+    color: #3a7d3a;
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 1.6rem;
+    border-bottom: 2px solid #c8e6c9;
+    padding-bottom: 10px;
+}
+
+
+.sponsor-options {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    gap: 30px;
+    margin: 30px 0;
+}
+
+.sponsor-option {
+    text-align: center;
+    flex: 1;
+    min-width: 150px;
+}
+
+.sponsor-option h4 {
+    color: #5a7d5a;
+    margin-bottom: 15px;
+    font-size: 1.2rem;
+}
+
+.qr-code {
+    background: white;
+    padding: 15px;
+    border-radius: 10px;
+    border: 2px solid #c8e6c9;
+    margin-bottom: 10px;
+}
+
+.qr-code img {
+    width: 120px;
+    height: 120px;
+    display: block;
+    margin: 0 auto;
+}
+
+.sponsor-message {
+    text-align: center;
+    color: #5a7d5a;
+    font-style: italic;
+    margin-top: 20px;
+    padding-top: 20px;
+    border-top: 1px solid #c8e6c9;
+}
+
+
+.email-feedback {
+    text-align: center;
+    padding: 20px 0;
+}
+
+.email-link {
+    margin: 25px 0;
+}
+
+.email-button {
+    display: inline-block;
+    padding: 15px 30px;
+    background: linear-gradient(135deg, #3a7d3a, #2e8b57);
+    color: white;
+    text-decoration: none;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    transition: all 0.3s ease;
+    border: 2px solid #2e8b57;
+}
+
+.email-button:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 5px 15px rgba(46, 139, 87, 0.3);
+    background: linear-gradient(135deg, #2e8b57, #3a7d3a);
+}
+
+.feedback-tips {
+    text-align: left;
+    background: #f8fff8;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 4px solid #3a7d3a;
+    margin-top: 20px;
+}
+
+.feedback-tips ul {
+    margin: 10px 0;
+    padding-left: 20px;
+}
+
+.feedback-tips li {
+    color: #5a7d5a;
+    margin-bottom: 8px;
+    line-height: 1.5;
+}
+
+
+.modal-text-content {
+    max-height: 50vh;
+    overflow-y: auto;
+    padding: 10px;
+}
+
+.disclaimer-section, .terms-section {
+    margin-bottom: 25px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #e8f4e8;
+}
+
+.disclaimer-section:last-child, .terms-section:last-child {
+    border-bottom: none;
+    margin-bottom: 0;
+}
+
+.disclaimer-section h4, .terms-section h4 {
+    color: #3a7d3a;
+    margin-bottom: 12px;
+    font-size: 1.1rem;
+}
+
+.disclaimer-section p, .terms-section p {
+    color: #5a7d5a;
+    line-height: 1.6;
+    margin: 0;
+}
+
+
+.modal-text-content::-webkit-scrollbar {
+    width: 6px;
+}
+
+.modal-text-content::-webkit-scrollbar-track {
+    background: #f1f1f1;
+    border-radius: 3px;
+}
+
+.modal-text-content::-webkit-scrollbar-thumb {
+    background: #c8e6c9;
+    border-radius: 3px;
+}
+
+.modal-text-content::-webkit-scrollbar-thumb:hover {
+    background: #a8d5a8;
+}
+
+
+@media (max-width: 768px) {
+    .modal-content {
+        margin: 10% auto;
+        padding: 20px;
+        width: 95%;
+    }
+    
+    .sponsor-options {
+        flex-direction: column;
+        gap: 20px;
+    }
+    
+    .qr-code img {
+        width: 100px;
+        height: 100px;
+    }
+    
+    .email-button {
+        padding: 12px 24px;
+        font-size: 1rem;
+    }
+}
+.centered-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+</style>
+
+</head>
+<body>
+     
+<div id="navbar">
+     <div class="nav-title"> <h1><a href="index.html">音乐世界</a></h1></div>  
+     <div class="nav-items">
+        <div class="nav-item active" onclick="showPage('basic')">基本乐理</div>
+        <div class="nav-item" onclick="showPage('pitch')">音</div>
+        <div class="nav-item" onclick="showPage('mete')">节拍</div>
+        <div class="nav-item" onclick="showPage('interval')">音程</div>
+        <div class="nav-item" onclick="showPage('triads')">和弦</div>
+        <div class="nav-item" onclick="showPage('key')">调号</div>
+        <div class="nav-item" onclick="showPage('solve')">解决</div>
+        <div class="nav-item" onclick="showPage('leave')">离调和弦</div>
+     </div>
+</div>
+<div id="basic" class="page active">
+     <div class="content-text">
+        <div class="centered-container">
+                <span>目录CONTENTS</span>
+        </div>
+          <h3>一、音Pitch</h3>
+           <p>1.音名（分辨各音组名）</p>
+           <p>2.乐音体系</p>
+           <p>3.音级（基本音级、变化音级）</p>
+           <p>4.半音和全音（自然、变化）</p>
+           <p>5.四音音列</p>
+<br>
+          <h3>二、节拍Mete</h3>
+            <p>1.附点和连线</p>
+            <p>2.拍号</p>
+            <p>3.如何描述节拍</p>
+            <p>4.连音规则</p>
+<br>
+          <h3>三、音程Interval</h3>
+            <p>1.旋律音程和和声音程</p>
+            <p>2.如何判断音程性质</p>
+            <p>3.和协音程与不和协音程</p>
+            <p>4.音程细分表</p>
+            <p>5.音程的转位（大-小、纯-纯、增-减）</p>
+            <p>6.等音程</p>
+<br>            
+          <h3>四、三和弦和七和弦Triads and Seventh Chord</h3>
+            <p>1.原位三和弦</p>
+            <p>2.原位七和弦</p>
+            <p>3.三和弦的转位</p>
+            <p>4.七和弦的转位</p>
+            <p>5.根音与低音的区别</p>
+ <br>           
+          <h3>五、调号Key</h3>
+           <p>1.和弦罗马数字标记</p>
+           <p>2.如何判断调号</p> 
+           <p>3.各种大小调</p>
+ <br>          
+          <h3>六、音的解决Resolution</h3>
+           <p>1.不稳定音程和不协和和弦</p>
+           <p>2.解决不稳定音程（已知调性）</p>
+           <p>3.解决不协和和弦（未知调性）</p>
+ <br>       
+          <h3>七、离调和弦Secondary Chord</h3>
+           <p>1.标记格式解析</p>
+           <p>2.重属和弦、重属导和弦</p>
+           <p>3.副属和弦系列</p>
+           <p>4.副下属和弦系列</p>
+           
+     </div>
+</div>
+<div id="pitch" class="page">
+     <div class="content-text">
+          
+           <h3><strong>音名Pitch</strong></h3>
+           <img src="../images/1-1.png" alt="音名图表" class="img-large"><br>
+           <p><strong>分辨各谱号MiddleC的位置</strong></p>
+           <img src="../images/1-2.png" alt="中央C在各图标位置" class="img-large"><br>
+           <h3><strong>乐音体系The Musical Pitch System</strong></h3>
+           <h4>“乐音体系”四个字，分为两组：“乐音”和“体系”。</h4>
+           <p>音乐中不仅有乐音也有噪音，你是否认为噪音是不好听的音乐，而乐音就是好听的音乐呢？其实他们的划分取决于音的振动状态是否规则？有无固定音高？（即有声音发出但是听不出是do,re,mi..)。没有固定音高的音统称为了噪音，反之亦然。最常见的噪音乐器是架子鼓。</p>
+           <p>举例：你在盖房子的时候是否需要用到很多材料和说明书？那么在音乐世界里，这些砖头还需要是有“固定音高”的砖头。比如do,re,mi,fa,sol,la,ti。钢琴的88个键，是一套现成的，最常用的“砖头”样品。但世界上所用能用的“砖头”不止这些。体系便是砖头的说明书，将各音组成起来，如按照大调音阶（全-全-半-全-全-全-半），盖出来的便是明亮轻快的。</p><br>
+           <h3><strong>音级Scale Degree</strong></h3>
+           <h4>基本音级（Diatonic乐音体系中每个独立的音，成为音级（Scale Degree）：</h4>
+            <p>基本音级（Diatonic Scale Degrees）、变化音级（Chromatic/Altered Scale Degrees）。</p>
+           <p><strong>基本音级</strong></p>
+           <table class="music-table">
+    <thead>
+        <tr>
+            <th>基本音级</th>
+            <th>C</th>
+            <th>D</th>
+            <th>E</th>
+            <th>F</th>
+            <th>G</th>
+            <th>A</th>
+            <th>B</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>音名Pitch</td>
+            <td>C</td>
+            <td>D</td>
+            <td>E</td>
+            <td>F</td>
+            <td>G</td>
+            <td>A</td>
+            <td>B</td>
+        </tr>
+        <tr>
+            <td>唱名Solfeggio</td>
+            <td>do</td>
+            <td>re</td>
+            <td>mi</td>
+            <td>fa</td>
+            <td>sol</td>
+            <td>la</td>
+            <td>ti</td>
+        </tr>
+        <tr>
+            <td>罗马数字</td>
+            <td>I</td>
+            <td>ii</td>
+            <td>iii</td>
+            <td>IV</td>
+            <td>V</td>
+            <td>vi</td>
+            <td>vii</td>
+        </tr>
+        <tr>
+            <td>功能名称<br>Function Names</td>
+            <td>主音<br>Tonic</td>
+            <td>上主音<br>Supertonic</td>
+            <td>中音<br>Mediant</td>
+            <td>下属音<br>Subdominant</td>
+            <td>属音<br>Dominant</td>
+            <td>下中音<br>Submediant</td>
+            <td>导音<br>Leading Tone</td>
+        </tr>
+    </tbody>
+</table>
+            <p>是不是觉得功能名称很难记忆呢？我来帮你!</p>
+            <p>1.主音Tonic(缩写T)大家应该是非常熟悉了；</p>
+            <p>2.上主音supertonic，在主音上面，加个super便是上主音；</p>
+            <p>3.中音Mediant，在主音和属音的中间;</p>
+            <p>4.下属音Subdominant，在属音下面就是下属音；</p> 
+            <p>5.属音Dominant(缩写D)；</p>
+            <p>6.下中音Submediant;</p>
+            <p>第七个导音Leading Tone（缩写LT）.</p>
+            <p><strong>变化音级</strong></p>
+            <p>在基本音级的基础上，通过升高或降低的音。</p>
+            <table class="music-table">
+    <thead>
+        <tr>
+            <th>变音记号</th>
+            <th>说明</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td>♯(Sharp)</td>
+            <td>将基本音级升高半音</td>
+        </tr>
+        <tr>
+            <td>♭(Flat)</td>
+            <td>将基本音级降低半音</td>
+        </tr>
+        <tr>
+            <td>♮(Natural)</td>
+            <td>将基本音级已升高或降低的音，还原到原本的音</td>
+        </tr>
+        <tr>
+            <td>♭♭(Double Flat)</td>
+            <td>将基本音级降低全音</td>
+        </tr>
+        <tr>
+            <td>X(Double Sharp)</td>
+            <td>将基本音级升高全音</td>
+        </tr>
+    </tbody>
+</table>
+            <h3><strong>纯八度与十二平均律(Octave and Twelve-Tone Equal Temperament)</strong></h3>
+              <img src="../images/1-3.png" alt="钢琴的纯八度中有12个音" class="img-small">
+            <p>上一组的C和下一组的C之间构成了一个纯八度（Octave），把纯八度分为十二等分，并将每一等分之间的距离设为相等的半音的定律方法，叫做十二平均律。</p><br>
+            <h3><strong>等音Enharmonic Notes</strong></h3>
+            <p>音高相同而意义和记法不同的音，称为等音。</p>
+            <img src="../images/1-4.png" alt="示例一个钢琴键会有不同的记法" class="img-small">
+            <h3><strong>半音和全音Half Step and Whole Step</strong></h3>
+              <div class="image-container">
+                 <img src="../images/1-5.png" alt="示例半音和全音" class="img-small">
+                 <p class="image-caption">（注：Tetrachord译为四音音列，稍后详细讲解）</p>
+              </div>
+           <h4><strong>自然半音、变化半音、自然全音、变化全音</strong></h4>
+           <p>自然半音Diatonic Half Step:相邻的不同音名（如：E-F,B-C)</p>
+           <p>变化半音Chromatic Half Step:相同音名通过变音记号（如C-C#,G-Gb)</p>
+           <p>自然全音Diatonic Whole Step:相邻的不同音名（如：C-D,G-A)</p>
+            <p>变化全音Chromatic Whole Step:相同音名通过变音记号（如Cb-C#,C-CX)</p>
+            <h4><strong>快速判断方式：</strong></h4>
+            <p>1.确定两个音之间是半音or全音</p>
+            <p>2.两个音去掉升降记号是不是相邻？（如：C-D是相邻，C-C#不是相邻）</p>
+            <p>相邻-自然；不相邻-变化</p>
+            <p>3.得出结论，相邻的两音（半音关系）-自然半音；</p>
+            <p>不相邻的两音（半音关系）-变化半音；不相邻的两音（全音关系）-变化全音.</p><br>
+            <h3><strong>四音音列Tetrachord:</strong></h3>
+            <p>四音音列是一套用来构建更大的音阶系统，由四个音符组成的固定公式。它是现代音阶的“祖先”。在古代和中世纪，人们不是像我们意义直接在一个八度内的音来创作歌曲。他们先发明了小型的，有四个音组成的核心音组。</p>
+            <p>四音有自己固定的排列模式，最经典的模式是：“全音-全音-半音”（C-D-E-F)</p>
+            <p>把两个这样的四音音列拼接在一起，构成一个完整的八度音阶。</p>
+            <p>比如：第一个四音音列：C-D-E-F(全-全-半）</p>
+            <p>第二个四音音列：G-A-B-C（全-全-半）</p>
+            <p>拼接结果：C-D-E-F-G-A-B-C（这就是后来的C大调音阶的雏形！）</p>
+       
+       </div>
+</div>
+
+<div id="mete" class="page">
+     <div class="content-text">
+          
+           <h3><strong>Dots and Ties附点和连线：</strong>Dotted quarter note ; Double dotted quarter note...</h3>
+           <h3><strong>Time signature拍号：</strong><sup>2</sup>/<sub>4</sub>拍  <sup>3</sup>/<sub>4</sub>拍  <sup>6</sup>/<sub>8</sub>拍</h3>
+           <h3><strong>Meter节拍，如何描述Meter?</strong></h3>
+           <p>Meter节拍= _____________________ &nbsp;, _____________________ </p>
+           <p>&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;(Simple or Compound) &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp; (Duple or Triple or Quadruple)</p>
+           <p>两个空格都描述的是节拍中的分子部分=<sup>分子</sup>/<sub>分母</sub>分子分母位置会不会容易搞混呢？</p>
+           <p>记忆法：妈妈背着孩子</p>
+           <p><strong>第一空格：</strong>Simple:分子为 2 or 3 or 4&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;Compound:分子能被3整除，大于3（不等于3）</p>
+           <p>例如：<sup>2</sup>/<sub>4</sub>拍&nbsp;<sup>4</sup>/<sub>3</sub>拍 &nbsp;<sup>3</sup>/<sub>8</sub>拍&nbsp;<sup>4</sup>/<sub>2</sub>拍
+           &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;&nbsp;<sup>6</sup>/<sub>8</sub>拍&nbsp;<sup>9</sup>/<sub>8</sub>拍</p>
+           <p><strong>第二空格：</strong>分子表示的是每小节有几拍，如果每小节two beats=duple；three beats=triple；four beats=quadruple</p>
+           <p>看个例子就知道了：</p>
+           <img src="../images/2-8.png" alt="节拍例子" class="img-small">
+           <p>步骤：这个是 38 的Time signature（拍子）</p>
+           <p>1.先看分子属于simple（1 or 2 or 3 or 4) 还是compound(能被3整除，大于3的）——Meter：  Simple   ; </p>        
+           <p>2.还是继续看分子属于duple（2的倍数）；triple（3的倍数）；quadruple（4的倍数）——Meter：  Simple   ;  Triple   。 </p>
+           <h3><strong>连音规则：3代2；2.4代3；5.6.7代4；9～15代8</strong></h3>
+          <p>（这个规则有什么用？主要用在音值组合、需要判断拍号的地方）</p>
+          <img src="../images/2-9.png" alt="连音规则" class="img-medium">
+     </div>
+</div>
+<div id="interval" class="page">
+     <div class="content-text">
+        <h3><strong>音程Interval</strong></h3>
+        <p>两个音高之间的距离（the distance in pitch between two notes)。</p>
+        <p>音程有旋律音程（Melodic Interval）、和声音程（Harmonic Interval）：</p>
+        <img src="../images/2-1.png" alt="旋律音程和和声音程" class="img-medium">
+        <h3><strong>准确的描述一个音程，需要两个方面：数字和质量</strong></h3>
+        <h4>1.数字Interval Number</h4>
+        <p>如何计算：</p>
+        <p>C-C（同一个音）=1= 一度（Unison）</p>
+        <p>C-D(C,D)=2= 二度（Second）</p>
+        <p>C-E(C,D,E)=3= 三度（Third）</p>
+        <p>C-G(C,D,E,F,G)=5= 五度（Fifth）</p>
+        <p>C-C（高八度）=8= 八度（Octave）</p>
+        <h4>2.质量Interval Quality</h4>
+        <p>主要类型:</p>
+        <p>纯音程（Perfect）：纯一度、纯四度、纯五度、纯八度 </p>
+        <p>大音程（Major）：大二度、大三度、大六度、大七度</p>
+        <p>小音程（minor）：小二度、小三度、小六度、小七度</p>
+        <p>增减音程（Augmented and Diminished）:增四度、减五度</p>
+        <img src="../images/1-16.png" alt="音程之间的联系" class="img-large">
+        <h3><strong>和协音程与不和协音程Consonant and Dissonant Harmonic Intervals</strong></h3>
+        <p>和协音程：大三度M3、小三度m3、大六度M6、小六度m6、纯四度P4、纯五度P5、纯八度P8.其余都是不协和音程。</p>
+        <p>音程细分表：</p>
+        <table class="music-table">
+    <thead>
+        <tr>
+            <th>音程度数</th>
+            <th>音程名称</th>
+            <th>音数（半音数量）</th>
+            <th>音程示例（基本音级）</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td rowspan="1">一度</td>
+            <td>纯一度 P1</td>
+            <td>0</td>
+            <td>1-1，2-2，3-3，4-4，5-5，6-6，7-7</td>
+        </tr>
+        <tr>
+            <td rowspan="2">二度</td>
+            <td>小二度 m2</td>
+            <td>½</td>
+            <td>3-4，7-1</td>
+        </tr>
+        <tr>
+            <td>大二度 M2</td>
+            <td>1</td>
+            <td>1-2，2-3，4-5，5-6，6-7</td>
+        </tr>
+        <tr>
+            <td rowspan="2">三度</td>
+            <td>小三度 m3</td>
+            <td>1½</td>
+            <td>2-4，3-5，6-1，7-2</td>
+        </tr>
+        <tr>
+            <td>大三度 M3</td>
+            <td>2</td>
+            <td>1-3，4-6，5-7</td>
+        </tr>
+        <tr>
+            <td rowspan="2">四度</td>
+            <td>纯四度 P4</td>
+            <td>2½</td>
+            <td>1-4，2-5，3-6，5-1，6-2，7-3</td>
+        </tr>
+        <tr>
+            <td>增四度 Tritone</td>
+            <td>3</td>
+            <td>4-7</td>
+        </tr>
+        <tr>
+            <td rowspan="2">五度</td>
+            <td>减五度 Tritone</td>
+            <td>3</td>
+            <td>7-4</td>
+        </tr>
+        <tr>
+            <td>纯五度 P5</td>
+            <td>3½</td>
+            <td>1-5，2-6，3-7，4-1，5-2，6-3</td>
+        </tr>
+        <tr>
+            <td rowspan="2">六度</td>
+            <td>小六度 m6</td>
+            <td>4</td>
+            <td>3-1，6-4，7-5</td>
+        </tr>
+        <tr>
+            <td>大六度 M6</td>
+            <td>4½</td>
+            <td>1-6，2-7，4-2，5-3</td>
+        </tr>
+        <tr>
+            <td rowspan="2">七度</td>
+            <td>小七度 m7</td>
+            <td>5</td>
+            <td>2-1，3-2，5-4，6-5，7-6</td>
+        </tr>
+        <tr>
+            <td>大七度 M7</td>
+            <td>5½</td>
+            <td>1-7，4-3</td>
+        </tr>
+        <tr>
+            <td rowspan="1">八度</td>
+            <td>纯八度 P8</td>
+            <td>6</td>
+            <td>1-1，2-2，3-3，4-4，5-5，6-6，7-7</td>
+        </tr>
+    </tbody>
+</table>
+     <h3><strong>音程的转位Inversion of intervals</strong></h3>
+     <p>一度转位为八度；二度转位为七度；三度转位为六度；四度转位为五度；五度转位为四度，六度转位为三度；七度转位为二度，八度转位为一度。转位音程度数之和为九。</p>
+     <p>纯音程转位为纯音程；大音程转位为小音程；增音程转位为减音程，倍增音程转位为倍减音程，反之亦然。</p>
+     <img src="../images/2-3.png" alt="音程的转位" class="img-large">
+     <img src="../images/2-2.png" alt="音程的转位" class="image-small">
+     <h3><strong>等音程Enharmonic Intervals</strong></h3>
+     <p>两个音程音响相同，但意义和记法不同。</p>
+     <p>1.度数及名称相同的等音程</p>
+     <img src="../images/2-4.png" alt="度数及名称相同的等音程" class="img-medium">
+     <p>2.度数及名称不同的等音程</p>
+     <img src="../images/2-5.png" alt="度数及名称不同的等音程" class="img-medium">
+     </div>
+</div>
+<div id="triads" class="page">
+     <div class="content-text">
+        <h3><strong>三和弦Triads:</strong></h3>
+        <img src="../images/3-1.png" alt="三和弦Triads" class="img-small">
+        <h4>原位三和弦</h4>
+        <p>1.原位大三和弦</p>
+        <p>根音距三音为大三度M3，三音距五音为小三度m3，根音距五音为纯五度P5，以M标记。</p>
+        <p>2.原位小三和弦</p>
+        <p>根音距三音为小三度m3，三音距五音为大三度M3，根音距五音为纯五度P5，以m标记。</p>
+        <p>3.原位增三和弦</p>
+        <p>根音距三音为大三度M3，三音距五音为大三度M3，根音距五音为增五度A5，以A ; +标记。</p>
+        <p>4.原位减三和弦</p>
+        <p>根音距三音为小三度m3，三音距五音为小三度m3，根音距五音为减五度d5，以d ; 。标记。</p>
+        <img src="../images/3-2.png" alt="原位三和弦" class="img-large">
+        <h4>原位七和弦</h4>
+        <p>1.原位大小七和弦</p>
+        <p>原位大三和弦的五音上叠置一个小三度和弦，以Mm7标记。</p>
+        <p>2.原位大七和弦（大大七和弦）</p>
+        <p>原位大三和弦的五音上叠置一个大三度和弦，以MM7或M7标记。</p>
+        <p>3.原位小七和弦</p>
+        <p>原位小三和弦的五音上叠置一个大三度和弦，以m7标记。</p>
+        <p>4.原位减小七和弦（半减七和弦）</p>
+        <p>原位减三和弦的五音上叠置一个大三度和弦，以dm7或ø7标记。</p>
+        <p>5.原位减七和弦（减减七和弦）</p>
+        <p>原位减三和弦的五音上叠置一个小三度和弦，以dd7或。7标记。</p>
+        <img src="../images/3-3.png" alt="原位七和弦" class="img-large">
+        <h3><strong>三和弦的转位</strong></h3>
+        <p>以和弦根音之外的其他音作为低音的和弦，叫做转位和弦。</p>
+        <p>1.原位root position，第一转位first position 6，第二转位second position64。</p>
+        <p>2.以字母标记的和弦（被称为slash chord notation），如（C / E）表示：C和弦，以E为最低音（bass note），中间斜杠一般叫slash。</p>
+        <p>3.以罗马标记的和弦，如（C: I / 3rd）表示：I级和弦，以三音为最低音；如（G:ii / 5th）表示：ii级和弦，以五音为最低音。</p><br>
+        <p><strong>【根音和最低音一样吗？</strong>不一样，根音是和弦的根音，如C和弦无论什么转位，根音都是do ,G和弦根音是sol；最低音可能是根音也可能是转位，只是指这个和弦的“最低位置”是什么音而已】</p>
+        <img src="../images/3-4.png" alt="三和弦原位和转位" class="img-medium">
+        <h3><strong>七和弦的转位</strong></h3>
+        <img src="../images/3-5.png" alt="七和弦原位和转位" class="img-medium">
+
+     </div>
+</div>
+<div id="key" class="page">
+     <div class="content-text">
+        <h3><strong>调号key</strong></h3>
+        <p>和弦罗马数字标记：</p>
+        <p>C:I ii iii IV V vi vii I</p>
+        <p>你是否发现罗马数字标记中有大小写？什么时候大小写，大三和弦大写，小三和弦小写</p>
+        <h3><strong>调号Major Key Signatures：</strong></h3>
+        <p>如何识别调号？</p>
+        <p>·升号：看最后一个升号往上半音就是调号（如4#、1#、5#——最后一个是5#——往上半音——A大调。）</p>
+        <p>·降号：看降号倒数第二个（如7b、3b、6b、2b——倒数第二个——降A大调）</p>
+        <img src="../images/4-1.png" alt="调号key"  class="img-large">
+        <P>Naure Major 自然大调：1 2 3 4 5 6 7 1</P>
+        <P>Nature minor 自然小调：6 7 1 2 3 4 5 6</P>
+        <P>Harmonic minor 和声小调：6 7 1 2 3 4 # 5 6 [在自然小调的基础上，升高 VII 级音 小升]</P>
+        <P>Harmonic Major 和声大调：6 7 1 2 3 4 b 5 6 [在自然小调的基础上，降低 VII 级音 大降]</P>
+        <P>Melodic minor 旋律小调：上行 6-7-1-2-3- #4- #5-6 → 下行 6-7-1-2-3-还原 4-还原 5-6</P>
+        <P>[将自然小调的上行 VI.VII 级升高半音，下行还原]</P>
+        <P>Melodic Major 旋律大调：上行 6-7-1-2-3-4-5-6 → 下行 6-7-1-2-3-b4-b5-6</P>
+        <P>[将自然小调的上行不变，下行 VI.VII 级降低半音]</P>
+        <P>Parallel minor平行小调：如降B大调的parallel minor是降b小调</P>
+        <P>Relative minor相对小调: 如A大调的relative minor是f#小调【是大调的下方小三度，或者小调的上方小三度】</P>
+     </div>
+</div>
+<div id="solve" class="page">
+     <div class="content-text">
+        <h3><strong>不稳定音程与不协和和弦的解决</strong></h3>
+        <p>音程的稳定与不稳定、协和与不协和、具有完全不同的意义。</p>
+        <p>音程的稳定是以调内为基础来看的，由调式I.III.V级音构成的是稳定音程。包.II.IV.VI.VII级音的音程是不稳定音程。</p>
+      <h4><strong>音程的协和是以音响本身来看的:</strong></h4>
+      <p>1.极完全协和音程：纯一度；纯八度。</p>
+      <p>2.完全协和音程：纯四度；纯五度。</p>
+      <p>3.不完全协和音程：大三度；小三度；大六度；小六度。</p>
+      <p>4.不协和音程：①极不协和：小二度；大七度。②不协和：小七度；大二度；增减音程。</p>
+      <h4><strong>解决不稳定音程</strong></h4>
+      <P>1.稳定音级：I.III.V级（稳定性排序：I>V>III)，它们是调性的支柱，是解决的最终目标。</P>
+      <p>2.不稳定音级：II.IV.VI.VII级。它们有强烈的倾向，需要级进（上行或下行二度）到最近的稳定音级。</p>
+      <h3><strong>一、已知调式调性，去解决不稳定音程</strong></h3>
+      <p>这是知道“家“（主音）在哪里，所有音都朝着”家“的方向运动。</p>
+      <p>如：C大调</p>
+      <p>稳定音级：C（I）E（III）G（V）</p>
+      <p>不稳定音级及其倾向：</p>
+      <p>·D（II）——离II级最近的稳定音级是哪个？——C（I）和E（III）【这两个都可以选，稳定性的话当然是I>III】</p>
+      <p>·F（IV）——离IV级最近的稳定音级是哪个？——E（III）</p>
+      <p>·A（VI）——离VI级最近的稳定音级是哪个？——G（V）</p>
+      <p>·B（VII）——离VII级最近的稳定音级是哪个？——C（I）</p><br>
+      <p>举例1: 解决一个包含不稳定音程的旋律片段</p>
+      <p>假如我们有一条旋律（C大调）</p>
+      <p>它的结尾停在了D（II）级上，是不稳定音。</p>
+      <p>1.D（II）——离II级最近的稳定音级是哪个？——C（I）和E（III）</p>
+      <p>2.因为在结尾追求终止感，选择I级（下行级进大二度）</p><br>
+      <p>举例2: 解决一个包含不稳定音程的和弦</p>
+      <p>假如我们（C大调）的G7和弦【G（V级）B（VII级）D（II级）F（IV级）】不稳定和弦</p>
+      <p>1.先判断这四个音，哪些是稳定音级和不稳定音级——得出B（VII级）D（II级）F（IV级）都是不稳定音级。</p>
+      <p>2.D（II）————C（I）和E（III）【这两个都可以选，稳定性的话当然是I>III】</p>
+      <p>F（IV）—半音下行———E（III）</p>
+      <p>B（VII）——半音上行——C（I）</p>
+      <h3><strong>二、未知调式调性，去解决不协和和弦</strong></h3>
+      <p>既然是未知调性，我们不知道它们是否在稳定音级，但是我们可以从纵向的角度去看这个和弦。
+比如你看到一个和弦，它可能存在增四度，那么你就需要去解决，增四度的这两个音，去级进解决。</p>
+     </div>
+</div>
+<div id="leave" class="page">
+     <div class="content-text">
+        <h3><strong>离调和弦：重属和弦、副属和弦、副下属和弦</strong></h3>
+        <p>1.定义：离调就是在原调的和声进行中嵌入其他的调的和声进行，在听觉上会有暂时离开主调的感觉。</p>
+        <p>2.特征：出现非和弦外音的临时变化音；纵向三度叠置的和弦非原调自然音体系的和弦.</p>
+        <p>3.类别：重属系列和弦，副属系列和弦，副下属系列和弦，副导系列和弦</p>
+        <h3><strong>离调和弦的标记格式解析：</strong></h3>
+        <p>x / y（x：副调中的是几级的罗马数字，原位或转位都要写，y：副主和弦在原调中的罗马级数,又把它叫做临时主和弦Tonicization，右边的y是大三和弦或小三和弦，不能是增三和弦或减三和弦。如V/vi，表示以vi为副主和弦（临时主和弦）的副调上的V和弦。</p>
+        <p>【简而言之：从左往右读，在原调V上的第VI级，就是新和弦的根音，英文也是从左往右读，读成：five of six】</p>
+        <br><p>【小贴士：Tonicization: 是短暂的、局部的调性变化，不改变整体调性。Modulation:彻底转调，建立新的调性并维持。】</p>
+        <br>
+        <h3><strong>一、重属系列和弦：重属和弦（V/V)、重属导和弦（VII/V）</strong></h3>
+        <h4><strong>重属和弦（V/V）：</strong></h4>
+        <p>重属和弦就是属和弦的属和弦，是以调式内属和弦为“临时主和弦”而构成的属和弦。对调内主和弦来说，则是重属和弦。【临时主和弦是大三和弦或小三和弦，因此大调VII级就不能是临时主和弦，因为大调VII是减三和弦】</p>
+        <p>正如属和弦要解决到主和弦一样，重属和弦也是解决到它的临时主和弦。</p>
+        <h4><strong>重属和弦（V/V）的构造：</strong></h4>
+        <p>重属和弦是在音阶II级音上构成大小七和弦（从下往上，大小小结构），在大调中，其特征音就是升高音阶的IV级音。在小调中，其特征音是升高音阶的IV级和VI级音。</p>
+        <img src="../images/4-2.png" alt="重属和弦" class="img-medium">
+        <h3><strong>二、副属和弦系列和弦的概念与用法：</strong></h3>
+        <p>副属系列和弦与重属系列和弦的区别，就是重属系列和弦要么V/V，要么VII/V，左右两边都是属功能的，副属系列和弦就是除属和弦之外的，比如V/II，V/III，V/IV，V/VI。</p>
+        <p>构造方法一样的，从左往右读，V/II:原调的V级上的II级音就是根音，然后往上构造。</p>
+        <h3><strong>三、副下属系列和弦的概念：</strong></h3>
+        <p>前面要么重属系列要么副属系列，都是与属有关，那么副下属系列，它就不在围绕属，比如：IV/IV，II/IV，IV/II</p>
+     </div>
+</div>
+<footer class="footer">
+
+    <div class="footer-container">
+        <div class="footer-column">
+            <h4>支持我们</h4>
+            <a href="pages/support.html">赞助支持</a>  
+            <a href="pages/feedback.html">意见反馈</a> 
+        </div>
+        <div class="footer-column">
+            <h4>联系我们</h4>
+            <div class="contact-info">
+                <div>邮箱：sunrise__wang@163.com</div>
+                <div>时间：周一至周五 09:00-18:00（北京时间）</div>
+                
+            </div>
+        </div>
+    </div>
+    
+    <div class="footer-bottom">
+        <div class="footer-links">
+            <a href="pages/terms.html">服务条款</a>     
+            <span class="separator">|</span>
+            <a href="pages/disclaimer.html">免责声明</a> 
+        </div>
+        <div class="copyright">
+            &copy; 2025 音乐世界 | 每个人都能享受音乐的乐趣  
+        </div>
+    </div>
+</footer>
+
+
+<!-- 赞助支持模态框 -->
+<div id="sponsorModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>支持音乐世界</h3>
+        <div class="sponsor-options">
+            <div class="sponsor-option">
+                <h4>微信赞助</h4>
+                <div class="qr-code">
+                    <img src="../images/wechat.jpg" alt="微信支付二维码">
+                </div>
+                <p>扫描二维码支持我们</p>
+            </div>
+            <div class="sponsor-option">
+                <h4>支付宝赞助</h4>
+                <div class="qr-code">
+                    <img src="../images/pay.jpg" alt="支付宝二维码">
+                </div>
+                <p>扫描二维码支持我们</p>
+            </div>
+            <div class="sponsor-option">
+                <h4>关注公众号：星之音乐指南</h4>
+                <div class="qr-code">
+                    <img src="../images/share.png" alt="公众号二维码">
+                </div>
+                <p>关注我们</p>
+            </div>
+        </div>
+        <div class="sponsor-message">
+            <p>感谢您的支持！每一份赞助都将用于改善我们的音乐学习资源。</p>
+        </div>
+    </div>
+</div>
+
+<!-- 意见反馈模态框 -->
+<div id="feedbackModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>意见反馈</h3>
+        <div class="email-feedback">
+            <p>请通过邮件向我们反馈：</p>
+            <div class="email-link">
+                <a href="mailto:sunrise__wang@163.com?subject=音乐世界意见反馈&body=您好，我想反馈以下内容：" 
+                   class="email-button">
+                    发送邮件给 sunrise__wang@163.com
+                </a>
+            </div>
+            <div class="feedback-tips">
+                <p>反馈建议：</p>
+                <ul>
+                    <li>内容建议 - 告诉我们您希望看到什么内容</li>
+                    <li>错误报告 - 发现任何错误请及时告知</li>
+                    <li>功能请求 - 您希望添加什么新功能</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 服务条款模态框 -->
+<div id="termsModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>服务条款</h3>
+        <div class="modal-text-content">
+            <div class="terms-section">
+                <h4>1. 服务说明</h4>
+                <p>音乐世界网站提供免费的音乐理论学习资源，包括但不限于乐理教程、和声指南、在线工具等（即将上线），均仅供个人学习、研究和欣赏使用。本站内容不构成任何形式的专业音乐教育建议、学术指导或专业认证。</p>
+            </div>
+            <div class="terms-section">
+                <h4>2. 用户责任</h4>
+                <p>用户应对使用本站内容所产生的任何后果自行承担全部责任。本站不对用户的使用行为及其后果承担任何法律责任。</p>
+                <p>用户因使用本站内容而可能遇到的任何损失或损害，本站不承担赔偿责任。</p>
+            </div>
+            <div class="terms-section">
+                <h4>3. 版权声明</h4>
+                <p>本站部分资源来源于网络，版权归原作者所有。如内容涉及任何第三方知识产权，相关权利归属于原始权利人。</p>
+                <p>如您认为本站内容侵犯您的合法权益，请提供邮箱（sunrise__wang@163.com）联系我们，并提供相关证明。我们将在收到通知后3日内核实处理。</p>
+                <p>用户应遵守《中华人民共和国著作权法》及相关法律法规，在合理使用范围内使用本站资源。</p>
+            </div>
+            <div class="terms-section">
+                <h4>4. 联系方式</h4>
+                <p>如有任何问题，请通过邮箱 sunrise__wang@163.com 与我们联系。</p>
+            </div>
+               <div class="terms-section">
+                <p>最后更新日期：2025年11月27日</p>
+                <p>生效日期：2025年11月27日</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- 免责声明模态框 -->
+<div id="disclaimerModal" class="modal">
+    <div class="modal-content">
+        <span class="close">&times;</span>
+        <h3>免责声明</h3>
+        <div class="modal-text-content">
+            <div class="disclaimer-section">
+                <p>在继续使用本站之前，请您仔细阅读本免责声明的所有条款。当您访问、浏览或使用本站任何内容时，即表示您已阅读、理解并完全同意接受本声明的所有条款和条件的约束。如果您不同意本声明的任何内容，请立即停止使用本站。</p>
+                <h4>用户同意条款</h4>
+                <p>自动接受：您访问、浏览或使用本站的任何功能，即视为您已阅读并同意受本免责声明的约束。</p>
+                <p>持续有效：您的同意在您使用本站期间持续有效，直至您停止使用本站服务。</p>
+                <p>条款更新：我们保留随时更新本声明的权利。更新后的声明将在本站公布，您继续使用本站即视为接受更新后的条款。</p>
+            </div>
+            <div class="disclaimer-section">
+                <h4>版权声明</h4>
+                 <p>本站部分资源来源于网络，版权归原作者所有。如内容涉及任何第三方知识产权，相关权利归属于原始权利人。</p>
+                <p>如您认为本站内容侵犯您的合法权益，请提供sunrise__wang@163.com联系我们，并提供相关证明。我们将在收到通知后3日内核实处理。</p>
+                <p>用户应遵守《中华人民共和国著作权法》及相关法律法规，在合理使用范围内使用本站资源。</p>  
+            </div>
+            <div class="disclaimer-section">
+                <h4>使用责任</h4>
+                <p>使用者应遵守《中华人民共和国著作权法》及相关法律法规，本站不对用户使用本站资源造成的任何后果承担法律责任。</p>
+            </div>
+            <div class="disclaimer-section">
+                <h4>法律适用</h4>
+                <p>本声明的解释、适用及争议解决均适用中华人民共和国法律。如就本声明内容或其执行发生任何争议，应尽量友好协商解决；协商不成时，任何一方均可向本站运营者所在地有管辖权的人民法院提起诉讼。</p>
+            </div>
+            <div class="disclaimer-section">
+                <p>最后更新日期：2025年11月27日</p>
+                <p>生效日期：2025年11月27日</p>
+            </div>
+        </div>
+    </div>
+</div>
+</footer>
+ 
+
+
+
+
+
+ 
+ 
+ 
+
+
+
+
+
+
+       
+       
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+   
+
+
+
+         
+   
+     <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.13.0/gsap.min.js" integrity="sha512-NcZdtrT77bJr4STcmsGAESr06BYGE8woZdSdEgqnpyqac7sugNO+Tr4bGwGF3MsnEkGKhU2KL2xh6Ec+BqsaHA==" crossorigin="anonymous" referrerpolicy="no-referrer"></script>
+     <script>
+        var tl= gsap.timeline();
+
+        tl.from("h1",{
+         y:30,
+         opacity:0,
+         duration:0.5,
+        delay:0.5
+        })
+       .from("nav-item",{
+         y:30,
+         opacity:0,
+         duration:0.5,
+         delay:0.5,
+         stagger:0.5
+        })
+
+        function showPage(pageId){
+            const pages=document.querySelectorAll('.page');
+            pages.forEach(page=>{
+                page.classList.remove('active');
+                
+            });
+            document.getElementById(pageId).classList.add('active');
+            const navItems=document.querySelectorAll('.nav-item');
+            navItems.forEach(item=>{
+                item.classList.remove('active');
+            event.currentTarget.classList.add('active');
+               if (item.getAttribute('onclick') === `showPage('${pageId}')`) {
+    item.classList.add('active');
+}
+            })
+        }
+
+    
+function setupModals() {
+    const modals = document.querySelectorAll('.modal');
+    const closeBtns = document.querySelectorAll('.close');
+    
+    // 关闭模态框函数
+    function closeModal(modal) {
+        modal.style.display = 'none';
+    }
+    
+    // 点击关闭按钮
+    closeBtns.forEach(btn => {
+        btn.addEventListener('click', function() {
+            const modal = this.closest('.modal');
+            closeModal(modal);
+        });
+    });
+    
+    // 点击模态框外部关闭
+    window.addEventListener('click', function(e) {
+        modals.forEach(modal => {
+            if (e.target === modal) {
+                closeModal(modal);
+            }
+        });
+    });
+    
+    // ESC键关闭
+    window.addEventListener('keydown', function(e) {
+        if (e.key === 'Escape') {
+            modals.forEach(modal => {
+                closeModal(modal);
+            });
+        }
+    });
+    
+    // 设置链接点击事件
+    const sponsorLink = document.querySelector('a[href="pages/support.html"]');
+    const feedbackLink = document.querySelector('a[href="pages/feedback.html"]');
+    const termsLink = document.querySelector('a[href="pages/terms.html"]');
+    const disclaimerLink = document.querySelector('a[href="pages/disclaimer.html"]');
+    
+    if (sponsorLink) {
+        sponsorLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('sponsorModal').style.display = 'block';
+        });
+    }
+    
+    if (feedbackLink) {
+        feedbackLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('feedbackModal').style.display = 'block';
+        });
+    }
+    
+    if (termsLink) {
+        termsLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('termsModal').style.display = 'block';
+        });
+    }
+    
+    if (disclaimerLink) {
+        disclaimerLink.addEventListener('click', function(e) {
+            e.preventDefault();
+            document.getElementById('disclaimerModal').style.display = 'block';
+        });
+    }
+}
+
+// 页面切换功能
+function showPage(pageId) {
+    const pages = document.querySelectorAll('.page');
+    pages.forEach(page => {
+        page.classList.remove('active');
+    });
+    
+    document.getElementById(pageId).classList.add('active');
+    
+    const navItems = document.querySelectorAll('.nav-item');
+    navItems.forEach(item => {
+        item.classList.remove('active');
+    });
+    
+    // 激活当前页面对应的导航项
+    const activeNavItem = document.querySelector(`.nav-item[onclick="showPage('${pageId}')"]`);
+    if (activeNavItem) {
+        activeNavItem.classList.add('active');
+    }
+}
+
+// 页面加载完成后初始化
+document.addEventListener('DOMContentLoaded', function() {
+    setupModals();
+    showPage('basic');
+});
+
+     </script>
+
+   
+        
+
+</body>
+</html>
