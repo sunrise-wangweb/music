@@ -7,7 +7,7 @@
 }
 
 html,body{
-    background-color:#000;
+    background-color:#f5f2f2;
     margin:0;
     padding:0;
     width:100%;
@@ -24,7 +24,10 @@ body{
     position:relative;
     display: flex;
     align-items: center;
+    justify-content:center;
     transform-style: preserve-3d;
+    padding:2p0px;
+    text-align:center;
 
 }
 .hero-bg{
@@ -34,10 +37,10 @@ body{
     width:100%;
     height:100%;
     background-image:url(images/myhome.png);
-    background-size: contain;
-    background-attachment: fixed;
+    background-size: cover;
+    background-attachment: scroll;
     background-position: center ;
-    background-color: #000;
+    background-color: #f4eeee;
     z-index:-1;
     transform:translateZ(0);
     backface-visibility: hidden;
@@ -47,30 +50,31 @@ body{
 
 
 .hero-content{
+    position:absolute;
     color:rgb(58, 132, 9);
-    position: absolute;
-    top:45%;
-    left:15%;
-    transform:translateY(-50%);
-    width:auto;
+    width:90%;
+    max-width: 1200px;
     text-align:left;
-    padding:0;
     display:flex;
     flex-direction: column;
-    gap:5px;
+    align-items:flex-start;
+    gap:20px;
+    left: 20%;
+    top:10%;
   
 }
 
 .main-title{
     font-family: 'Times New Roman', Times, serif;
-    font-size: 120px;
+    font-size: clamp(40px,10vw,1200px);
     font-weight: 1000;
     text-shadow: 3px 3px 8px rgba(97, 205, 97, 0.7);
     position:relative;
     animation: starTwinkle 2s ease-in-out infinite;
     display:inline-block;
     margin:0;
-    white-space: nowrap;
+    white-space: normal;
+    word-break:break-word;
 
     
     
@@ -115,6 +119,20 @@ body{
     }
     }
   
+
+    .main-title .music-word {
+    font-size: 10rem; /* 调整大小，可按需要改 */
+}
+
+/* 下面 World 字体较大 */
+.main-title .world-word {
+    font-size: 15rem; /* 调整大小，可按需要改 */
+}
+
+/* 可选：调整行间距，让两行不太紧 */
+.main-title {
+    line-height: 1.1;
+}
 .subtitle {
             font-size: 1.4rem;
             margin-bottom: 50px;
@@ -127,7 +145,6 @@ body{
         .music-start-btn {
             animation: musicStartBtnApper 2s ease-out forwards;
             display: inline-flex;
-            align-self:center;
             align-items: center;
             justify-content: center;
             padding: 15px 20px;
@@ -139,6 +156,7 @@ body{
             transition: all 0.4s ease;
             text-decoration: none;
             position: relative;
+            left: 18%;
             overflow: hidden;
             background: linear-gradient(135deg, #a4d898 0%, #5d8541 100%);
             color: #5a2a2a;
